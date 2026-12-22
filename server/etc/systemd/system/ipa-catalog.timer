@@ -1,0 +1,7 @@
+[Unit]
+Description=Sync Appleseum catalog
+[Timer]
+OnBootSec=45
+OnUnitActiveSec=15min
+[Install]
+WantedBy=timers.target

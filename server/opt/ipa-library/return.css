@@ -1,0 +1,7 @@
+.portalBack{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));left:16px;color:#cbd0ff;background:#2d2b55;padding:10px 15px;border-radius:14px;font:14px system-ui;z-index:12;text-decoration:none}
+
+.portal-status{position:fixed;left:12px;right:12px;bottom:calc(65px + env(safe-area-inset-bottom));max-width:580px;margin:auto;background:#181a2f;padding:12px 15px;box-shadow:0 6px 25px #0004;color:#f1f0ff;border:1px solid #4a4b83;font:14px/1.45 system-ui;border-radius:14px;z-index:20;pointer-events:none}
+
+.portal-status button{display:block;cursor:pointer;border:none;padding:9px 13px;background:#abafff;color:#1c1e39;border-radius:9px;font-weight:600;pointer-events:auto;margin-top:8px}
+.portal-status[hidden],.portal-status button[hidden]{display:none}
+

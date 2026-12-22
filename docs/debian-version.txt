@@ -1,0 +1,9 @@
+Debian 12 amd64
+python3 3.11.2-1+b1
+python3-cryptography 38.0.4-3+deb12u1
+python3-waitress 2.1.2-2+deb12u1
+python3-yaml 6.0-3+b2
+caddy 2.6.2-5
+Appleseum 1.2.1 linux-amd64
+upstream git 2c5b9a7f8949c7e4ec0b6637fa528bcc61fdcc74
+Reppio rp14

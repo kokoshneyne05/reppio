@@ -1,0 +1,218 @@
+.download-picker {
+  display: grid;
+  gap: var(--s4);
+}
+.download-mode {
+  display: grid;
+  gap: var(--s2);
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.download-mode label,
+.version-option {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 44px;
+  cursor: pointer;
+}
+.download-picker input[type='radio'] {
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+.download-picker input[type='radio']:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.version-option:has(input[type='radio']:disabled) {
+  cursor: default;
+}
+.version-selection {
+  min-width: 0;
+  font-size: var(--sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.version-table-wrap {
+  overflow: auto;
+}
+.version-table th:first-child {
+  width: 60%;
+}
+.version-table th:nth-child(2) {
+  width: 40%;
+}
+.version-table th {
+  white-space: normal;
+}
+.version-table td:nth-child(2) {
+  font-variant-numeric: tabular-nums;
+}
+.minimum-os {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s1);
+}
+.os-compatible {
+  color: var(--success);
+}
+.os-incompatible {
+  color: var(--danger);
+}
+.version-option {
+  font-size: var(--sm);
+}
+.version-option > span {
+  min-width: 0;
+}
+.version-label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+.version-label .downloaded-badge {
+  background: var(--selected);
+  color: var(--accent);
+}
+.version-option small {
+  display: block;
+  color: var(--muted);
+}
+.version-size {
+  display: block;
+  color: var(--muted);
+  font-size: var(--xs);
+  white-space: nowrap;
+}
+.version-loading {
+  padding: var(--s3);
+  font-size: var(--sm);
+  color: var(--muted);
+}
+.version-loading .spinner {
+  display: inline-block;
+  margin-right: var(--s2);
+}
+.version-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  font-size: var(--sm);
+}
+.version-error p {
+  margin: 0;
+  color: var(--danger);
+}
+.download-picker .muted {
+  color: var(--muted);
+}
+.download-picker .page-size {
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .download-picker {
+    gap: var(--s3);
+  }
+  .download-picker .modal-actions {
+    margin-top: 0;
+  }
+  .download-mode {
+    gap: 0;
+  }
+  .download-mode label {
+    min-height: 36px;
+    gap: var(--s2);
+    font-size: var(--sm);
+  }
+  .download-picker .version-table tbody tr:has(.version-option) {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding: var(--s2) var(--s3);
+    padding-left: calc(var(--s3) + 18px + var(--s3));
+  }
+  .download-picker .version-table tbody tr:has(.version-option-icon) {
+    padding-left: calc(var(--s3) + 18px + var(--s3) + 24px + var(--s2));
+  }
+  .download-picker .version-option {
+    min-height: 0;
+  }
+  .download-picker .version-option input[type='radio'] {
+    position: absolute;
+    left: var(--s3);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .download-picker .version-option .version-option-icon {
+    position: absolute;
+    left: calc(var(--s3) + 18px + var(--s3));
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .download-picker .version-os-cell {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--s1);
+    font-size: var(--xs);
+  }
+  .download-picker .version-os-label {
+    color: var(--muted);
+  }
+  .download-picker .version-size {
+    margin-left: auto;
+  }
+}
+@media (min-width: 601px) and (hover: hover) and (pointer: fine) {
+  .modal:has(.download-picker) {
+    --control: 36px;
+    max-width: 500px;
+  }
+  .modal:has(.download-picker) .modal-header {
+    padding: var(--s3) var(--s4);
+  }
+  .modal:has(.download-picker) .modal-body {
+    padding: var(--s4);
+  }
+  .modal:has(.download-picker) button {
+    padding: 6px var(--s3);
+    font-size: var(--sm);
+  }
+  .modal:has(.download-picker) .icon-button {
+    padding: 6px;
+  }
+  .download-picker {
+    gap: var(--s3);
+  }
+  .download-mode {
+    gap: var(--s1);
+  }
+  .download-mode label {
+    min-height: 28px;
+    gap: var(--s2);
+    font-size: var(--sm);
+  }
+  .download-picker .modal-actions {
+    gap: var(--s2);
+    margin-top: var(--s1);
+  }
+  .version-option {
+    min-height: 32px;
+  }
+  .version-table th,
+  .version-table td {
+    padding-block: 6px;
+  }
+}

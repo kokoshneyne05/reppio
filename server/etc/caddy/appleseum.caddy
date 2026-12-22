@@ -1,0 +1,48 @@
+ipa.abdm.dpdns.org {
+	@portal path / /login /gate/* /ota/*
+	@share {
+		path /api/shares
+		method POST
+	}
+	handle @portal {
+		reverse_proxy 127.0.0.1:18762 {
+			header_up X-Real-IP {remote_host}
+		}
+	}
+	handle @share {
+		reverse_proxy 127.0.0.1:18762
+	}
+	handle {
+		forward_auth 127.0.0.1:18762 {
+			uri /_check
+			header_up X-Portal-Route {http.request.orig_uri.path}
+		}
+		reverse_proxy 127.0.0.1:18761
+	}
+}
+
+panel.abdm.dpdns.org {
+	@portal path / /gate/*
+	@share {
+		path /api/shares
+		method POST
+	}
+	handle @portal {
+		request_body {
+			max_size 9437184
+		}
+		reverse_proxy 127.0.0.1:18762 {
+			header_up X-Real-IP {remote_host}
+		}
+	}
+	handle @share {
+		reverse_proxy 127.0.0.1:18762
+	}
+	handle {
+		forward_auth 127.0.0.1:18762 {
+			uri /_check
+			header_up X-Portal-Route {http.request.orig_uri.path}
+		}
+		reverse_proxy 127.0.0.1:18761
+	}
+}

@@ -1,0 +1,28 @@
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.metrics div{background:#1a1d31;padding:15px;border:1px solid var(--line);border-radius:16px}
+.metrics strong{font-size:23px;margin-top:8px;display:block;overflow-wrap:anywhere}
+
+.priceedit{flex:none}
+.contact-box{overflow-wrap:anywhere}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.wraptext{overflow-wrap:anywhere}
+.botconfig{max-width:760px}
+.botconfig label.row{line-height:1.55}
+.botconfig input{flex-shrink:0}
+.help-link{text-decoration:underline}
+@media(max-width:600px){.metrics{grid-template-columns:repeat(2,1fr);gap:8px}}
+.metrics div{background:linear-gradient(145deg,#22253f,#17192b)}
+.metrics div:nth-child(2) strong{color:var(--star)}
+@media(max-width:750px){
+ body .tabs{flex-wrap:wrap;gap:6px;border:0;overflow:visible}
+ body .tabs button{flex:1 1 28%;font-size:13px;border:1px solid var(--line);border-radius:11px;padding:10px 6px;min-height:40px;line-height:1.2;white-space:nowrap;letter-spacing:-.3px}
+ body .tabs .chosen{background:#2b2c52;border-color:#575892;color:#e3e3ff}
+ body .tabs span{font-size:11px}
+ .botconfig .between{flex-wrap:wrap;gap:8px}
+ .botconfig .box{padding:16px}
+}
+
+.period{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.period select{font:inherit;font-size:16px;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:8px 10px;width:100%}
+#policyValue{margin-top:5px}
+.period .field{align-content:space-between}

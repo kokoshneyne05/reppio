@@ -1,0 +1,28 @@
+[Unit]
+Description=Appleseum account panel and private library
+After=network.target appleseum.service ipa-catalog.service
+Wants=appleseum.service ipa-catalog.service
+[Service]
+DynamicUser=yes
+StateDirectory=ipa-library
+StateDirectoryMode=0700
+BindReadOnlyPaths=/var/lib/private/ipa-catalog:/run/ipa-catalog
+Environment=PORTAL_CACHE=/run/ipa-catalog
+WorkingDirectory=/opt/ipa-library
+ExecStart=/usr/bin/python3 -B /opt/ipa-library/server.py
+Restart=always
+RestartSec=3
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectControlGroups=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+MemoryMax=500M
+[Install]
+WantedBy=multi-user.target

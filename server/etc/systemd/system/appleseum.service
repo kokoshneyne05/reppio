@@ -1,0 +1,32 @@
+[Unit]
+Description=Appleseum 1.2.1 (ipa.abdm.dpdns.org)
+After=network.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=appleseum
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/appleseum
+Environment=HOME=/var/lib/appleseum
+ExecStart=/opt/appleseum/appleseum --public --http 127.0.0.1:18761 --data /var/lib/appleseum
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+CapabilityBoundingSet=
+StandardOutput=truncate:/run/appleseum-start.log
+StandardError=inherit
+ExecStartPre=+/usr/bin/chmod 0600 /run/appleseum-start.log
+ExecStopPost=+/usr/bin/rm -f /run/appleseum-start.log
+
+[Install]
+WantedBy=multi-user.target
